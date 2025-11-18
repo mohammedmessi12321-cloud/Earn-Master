@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Master - ربح النقاط</title>
+
+<!-- Monetag SDK -->
+<script src="//libtl.com/sdk.js" data-zone="9922862" data-sdk="show_9922862"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    text-align: center;
+}
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+.container {
+    max-width: 420px;
+    margin: auto;
+    background: rgba(20,20,20,0.85);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+h1 { font-size:28px; color:#00ffcc; margin-bottom:15px; }
+.stats { background:#222; padding:12px; border-radius:12px; margin-bottom:15px; text-align:left; }
+.stats p { margin:6px 0; font-size:15px; }
+.buttons button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-rewarded { background: #ff9800; color: #000; }
+.btn-popup { background: #03a9f4; color: #000; }
+.btn-inapp { background: #4caf50; color: #fff; }
+.btn-withdraw { background: #9c27b0; color: #fff; }
+.withdraw-section{
+    display:none;
+    margin-top: 20px;
+    background: rgba(30,30,30,0.9);
+    padding: 20px;
+    border-radius: 15px;
+}
+.withdraw-section input, .withdraw-section select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:none;
+    background:#111;
+    color:#fff;
+}
+.withdraw-section button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-weight:bold;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(45deg,#1FA2FF,#12D8FA,#A6FFCB);
+    color:#111;
+    cursor:pointer;
+    transition:0.3s;
+}
+.withdraw-section button:hover{
+    background: linear-gradient(45deg,#A6FFCB,#12D8FA,#1FA2FF);
+}
+#withdraw-status{ margin-top:10px; font-size:14px; color:#ff4d4d; }
+
+/* روابط التواصل الاجتماعي أفقي */
+.social-links { margin-top:25px; display:flex; justify-content:center; gap:15px; flex-wrap:wrap; }
+.social-btn {
+    display: flex; justify-content:center; align-items:center;
+    width:50px; height:50px;
+    border-radius:50%; color:#fff; text-decoration:none; font-size:24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.social-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🔥 Earn Master - ربح النقاط</h1>
+
+<div class="stats">
+    <p>عدد الإعلانات المشاهدة: <span id="watched-ads">0</span></p>
+    <p>النقاط المكتسبة: <span id="earned-points">0</span> 💲</p>
+</div>
+
+<div class="buttons">
+    <button id="watch-ad-btn" class="btn-rewarded">🎁 مشاهدة فيديو + ربح نقاط</button>
+    <button id="popup-ad-btn" class="btn-popup">🎉 Popup إعلان فوري + ربح</button>
+    <button id="inapp-ad-btn" class="btn-inapp">📢 إعلانات تلقائية (تشغيل/إيقاف)</button>
+    <button onclick="toggleWithdraw()" class="btn-withdraw">💸 سحب النقاط</button>
+</div>
+
+<div class="withdraw-section" id="withdraw-section">
+    <input type="number" id="withdraw-amount" placeholder="أدخل عدد النقاط (الحد الأدنى 5$)">
+    <select id="payment-method">
+        <option value="paypal">PayPal</option>
+        <option value="binance">Binance</option>
+        <option value="cih">CIH Bank</option>
+        <option value="cashplus">Cash Plus</option>
+    </select>
+    <input type="text" id="withdraw-phone" placeholder="أدخل رقم الهاتف/المحفظة/البريد الإلكتروني">
+    <button onclick="withdrawPoints()">ارسال السحب</button>
+    <p id="withdraw-status"></p>
+</div>
+
+<!-- روابط التواصل الاجتماعي أفقي -->
+<div class="social-links">
+    <a href="https://elbaraoiguimohamed.blogspot.com/" target="_blank" class="social-btn" style="background:#00ffcc;">🌐</a>
+    <a href="https://facebook.com/MohammedElBaraoigui/" target="_blank" class="social-btn" style="background:#1877f2;">📘</a>
+    <a href="https://otieu.com/4/9922019" target="_blank" class="social-btn" style="background:#e1306c;">📸</a>
+    <a href="https://otieu.com/4/9921546" target="_blank" class="social-btn" style="background:#0088cc;">📲</a>
+    <a href="https://api.whatsapp.com/send?phone=2120663238271" target="_blank" class="social-btn" style="background:#25d366;">💬</a>
+</div>
+</div>
+
+<script>
+let watchedAdsCount = Number(localStorage.getItem('watchedAdsCount')) || 0;
+let earnedPoints = Number(localStorage.getItem('earnedPoints')) || 0;
+let inAppRunning = false;
+let inAppHandle = null;
+
+const watchedEl = document.getElementById('watched-ads');
+const pointsEl = document.getElementById('earned-points');
+const watchBtn = document.getElementById('watch-ad-btn');
+const popupBtn = document.getElementById('popup-ad-btn');
+const inappBtn = document.getElementById('inapp-ad-btn');
+const withdrawSection = document.getElementById('withdraw-section');
+
+function renderStats(){ 
+    watchedEl.textContent = watchedAdsCount; 
+    pointsEl.textContent = earnedPoints.toFixed(2); 
+}
+renderStats();
+
+function toggleWithdraw(){
+    withdrawSection.style.display = withdrawSection.style.display === 'block' ? 'none' : 'block';
+}
+
+function withdrawPoints(){
+    const amount = parseFloat(document.getElementById('withdraw-amount').value);
+    const payment = document.getElementById('payment-method').value;
+    const phone = document.getElementById('withdraw-phone').value;
+    const statusEl = document.getElementById('withdraw-status');
+
+    if(amount<5){ statusEl.textContent="الحد الأدنى 5$"; return; }
+    if(amount>earnedPoints){ statusEl.textContent="رصيدك غير كافي"; return; }
+
+    earnedPoints -= amount;
+    localStorage.setItem('earnedPoints', earnedPoints.toFixed(2));
+    renderStats();
+    statusEl.textContent="تم إرسال طلب السحب!";
+    document.getElementById('withdraw-amount').value='';
+    document.getElementById('withdraw-phone').value='';
+}
+
+// ---------- Monetag unified show ----------
+async function unifiedShow(param){
+    if(typeof window.show_9922862 !== 'function'){
+        alert('خدمة الإعلانات غير محملة بعد!');
+        return { success: false };
+    }
+    try{
+        const res = await window.show_9922862(param);
+        console.log('Ad result:', res);
+        return { success: true };
+    }catch(e){
+        console.error('Ad failed:', e);
+        return { success: false };
+    }
+}
+
+// Watch Ad
+watchBtn.addEventListener('click', async ()=>{
+    watchBtn.disabled = true;
+    const result = await unifiedShow();
+    if(result.success){
+        watchedAdsCount++;
+        earnedPoints += 0.5;
+        localStorage.setItem('watchedAdsCount', watchedAdsCount);
+        localStorage.setItem('earnedPoints', earnedPoints.toFixed(2));
+        renderStats();
+        alert('🎁 تمت مشاهدة الإعلان! +0.5 نقطة');
+    }
+    watchBtn.disabled = false;
+});
+
+// Popup Ad
+popupBtn.addEventListener('click', async ()=>{
+    popupBtn.disabled = true;
+    const result = await unifiedShow('pop');
+    if(result.success){
+        watchedAdsCount++;
+        earnedPoints += 0.5;
+        localStorage.setItem('watchedAdsCount', watchedAdsCount);
+        localStorage.setItem('earnedPoints', earnedPoints.toFixed(2));
+        renderStats();
+        alert('🎉 شاهدت Popup +0.5 نقطة!');
+    }
+    popupBtn.disabled = false;
+});
+
+// In-App Ads
+inappBtn.addEventListener('click', ()=>{
+    if(inAppRunning){
+        inAppRunning = false;
+        inappBtn.textContent = '📢 إعلانات تلقائية (تشغيل/إيقاف)';
+        if(inAppHandle){ clearInterval(inAppHandle); inAppHandle=null; }
+        return;
+    }
+    inAppRunning = true;
+    inappBtn.textContent = '⏸️ إيقاف الإعلانات التلقائية';
+    unifiedShow({ type:'inApp', inAppSettings:{ frequency:2, capping:0.1, interval:30, timeout:5, everyPage:false } });
+    inAppHandle = setInterval(()=>{ unifiedShow({ type:'inApp' }); }, 6*60*1000);
+});
+</script>
+
+</body>
+</html>
